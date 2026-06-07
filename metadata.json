@@ -1,0 +1,6 @@
+{
+  "name": "SaaS Multi-Lojas Matriz",
+  "description": "Plataforma e-commerce matriz SaaS White-Label que permite a criação, multiplicação e gerenciamento isolado de múltiplas lojas virtuais independentes com customização de identidade visual, meios de pagamento e checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

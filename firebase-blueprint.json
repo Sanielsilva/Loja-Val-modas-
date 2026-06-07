@@ -1,0 +1,82 @@
+{
+  "entities": {
+    "Tenant": {
+      "title": "Tenant",
+      "description": "A SaaS active tenant/satellite store model with dynamic layout, theme parameters, operational rates, and financial metrics.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique key identifier for the tenant" },
+        "name": { "type": "string", "description": "Name of the tenant brand" },
+        "niche": { "type": "string", "description": "E-commerce industry slot" },
+        "logo": { "type": "string", "description": "Base64 encoded string or URL of tenant brand logo" },
+        "bannerImage": { "type": "string", "description": "Base64 encoded string or URL of homepage banner" },
+        "colors": {
+          "type": "object",
+          "description": "Theme palette defining primary, secondary, and background gradients"
+        },
+        "description": { "type": "string", "description": "Short bio metadata of store" },
+        "shippingOriginCep": { "type": "string", "description": "Shipping postal code" },
+        "shippingOriginAddress": { "type": "string", "description": "Shipping origin address" },
+        "gatewayProvider": { "type": "string", "enum": ["stripe", "mercado_pago", "pagarme"] },
+        "gatewayApiKey": { "type": "string" },
+        "gatewayPixToken": { "type": "string" },
+        "commissionRatePercent": { "type": "number", "description": "SaaS royalty commissions percentage" },
+        "active": { "type": "boolean", "description": "Status toggle controlled by super admins" },
+        "totalRevenue": { "type": "number" },
+        "totalOrders": { "type": "number" }
+      },
+      "required": ["id", "name", "colors", "commissionRatePercent", "active"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Product listings that live statically or are cloned under specific tenant ecosystems.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Storekeeper SKU or cloned unique key" },
+        "tenant_id": { "type": "string", "description": "The linked tenant company ID code" },
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "originalPrice": { "type": "number" },
+        "rating": { "type": "number" },
+        "reviewsCount": { "type": "number" },
+        "category": { "type": "string" },
+        "collection": { "type": "string" },
+        "description": { "type": "string" },
+        "composition": { "type": "string" },
+        "washingInstructions": { "type": "string" },
+        "sizingChart": { "type": "array" },
+        "colors": { "type": "array" },
+        "sizes": { "type": "array" },
+        "images": { "type": "array" },
+        "isNewArrival": { "type": "boolean" },
+        "isBestSeller": { "type": "boolean" },
+        "stock": { "type": "number" }
+      },
+      "required": ["id", "tenant_id", "name", "price"]
+    },
+    "SyncState": {
+      "title": "SyncState",
+      "description": "Central event counter tracking database updates to prompt active browser connections.",
+      "type": "object",
+      "properties": {
+        "lastUpdated": { "type": "number", "description": "Epoch millisecond coordinate of last database edit" },
+        "revision": { "type": "number", "description": "Auto-incrementing global serial revision sequence" },
+        "lastSenderId": { "type": "string", "description": "The client identifier initiating the change payload" }
+      }
+    }
+  },
+  "firestore": {
+    "/tenants/{tenantId}": {
+      "schema": "Tenant",
+      "description": "Houses active whitelist records of independent merchant storefront instances on the SaaS core."
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Unified inventory map containing master clothing lines and white-labeled merchant catalog items."
+    },
+    "/system/syncState": {
+      "schema": "SyncState",
+      "description": "Monolithic sync coordinate document triggering real-time metadata synchronizations."
+    }
+  }
+}

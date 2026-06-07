@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Catch-all safety net as per Fortress rule protocols
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Tenants rules - read online; allow writes to facilitate SaaS management
+    match /tenants/{tenantId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Products collection metadata and white label clones
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Core System synchronize signals
+    match /system/{document} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}
